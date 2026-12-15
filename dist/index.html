@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Tidebound · Lake Vela</title>
+<meta name="theme-color" content="#123648">
+<link rel="preload" as="image" href="range.jpg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wave" viewBox="0 0 52 36"><path fill="currentColor" stroke="none" d="M2 19Q23 -7 51 6Q39 5 34 12C24 8 12 14 2 19ZM0 27Q19 9 37 16L48 20Q40 26 26 22Q16 19 0 27ZM3 34Q19 22 32 26L43 28Q37 34 24 31Q16 29 3 34Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10C20 16 12 22 12 22S4 16 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 011 1v11a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 18.5v-11a1 1 0 011-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<canvas id="lake" aria-label="Lake Vela boating simulator. Use WASD or the arrow keys to drive. Drag to look around."></canvas>
+<div id="hud">
+<header><div id="brand"><svg><use href="#wave"/></svg>TIDEBOUND</div><div id="location"><svg><use href="#pin"/></svg>LAKE VELA <b></b> FREE ROAM</div></header>
+<canvas id="compass" width="720" height="125"></canvas>
+<nav>
+<button id="audio" title="Sound (M)" aria-label="Toggle sound" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+<button id="view" title="Camera (C)" aria-label="Change camera"><svg><use href="#camera"/></svg></button>
+<button id="tune" title="Settings" aria-label="Settings"><svg><use href="#settings"/></svg></button>
+<button id="hold" title="Pause (P)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+</nav>
+<button id="chart" aria-label="Lake map" title="Lake map (Tab)"><canvas id="map" width="400" height="400"></canvas></button>
+<div id="speed"><canvas width="430" height="380" id="gauge"></canvas><div id="reading">0</div><label>KNOTS</label><div id="gear">N</div></div>
+<div id="tips"><span><kbd>W</kbd><kbd>S</kbd> Throttle</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>C</kbd> Camera</span><span><svg><use href="#mouse"/></svg> Look</span></div>
+<div id="touch"><div><button data-key="a" aria-label="Left">◀</button><button data-key="d" aria-label="Right">▶</button></div><div><button data-key="s" aria-label="Reverse">REV</button><button class="ahead" data-key="w" aria-label="Throttle">GO</button></div></div>
+<div id="toast" role="status"></div>
+</div>
+<div id="boot"><svg><use href="#wave"/></svg><strong>TIDEBOUND</strong><span id="bootmsg">Loading Lake Vela…</span></div>
+<dialog id="panel"><div class="section"><small> TIDEBOUND &nbsp; / &nbsp; LAKE VELA </small><button id="exit" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<h2 id="paneltitle">Paused</h2>
+<section id="options">
+<div class="row">Wave height <output id="waveText"></output></div>
+<input id="waves" type="range" min="0" max="100" value="40" aria-label="Wave height">
+<div class="row">Light</div>
+<div class="choices" id="light"><button>Day</button><button>Sunset</button><button>Mist</button></div>
+<div class="row">Graphics <output id="renderer"></output></div>
+<div class="choices" id="quality"><button>Eco</button><button>Auto</button><button>High</button></div>
+<div class="row">Camera</div>
+<div class="choices" id="cameras"><button>Chase</button><button>Helm</button><button>Wide</button></div>
+</section>
+<section id="menu"><div class="line"><span>Throttle / reverse</span><span>W / S &nbsp; or &nbsp; ↑ / ↓</span></div><div class="line"><span>Steer</span><span>A / D &nbsp; or &nbsp; ← / →</span></div><div class="line"><span>Brake</span><span>Space</span></div><div class="line"><span>Look around</span><span>Drag</span></div><div class="line"><span>Camera / sound</span><span>C / M</span></div><div class="line"><span>Hide instruments</span><span>H</span></div><div class="line"><span>Return to start</span><span>R</span></div>
+<button class="wide" id="opts">Settings</button></section>
+<section id="mapview"><canvas id="large" width="800" height="800"></canvas><div class="legend">▲ &nbsp; Your boat &nbsp; &nbsp; &nbsp; ◆ &nbsp; Lighthouse</div></section>
+<button class="wide" id="reset">Return to start</button><button class="wide primary" id="resume">Resume</button></dialog>
+<script src="lake.js"></script></body></html>

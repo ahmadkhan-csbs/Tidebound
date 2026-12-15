@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff binary
+*.jpg binary
+dist/font-licenses.txt -text
+dist/lake.js linguist-generated=true
+Tidebound.html -text linguist-generated=true

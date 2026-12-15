@@ -1,0 +1,11 @@
+# Local development and optional panorama renders
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
+.idea/
+*.log
+/range
+/range.exe
+/range.ppm
+/build/
