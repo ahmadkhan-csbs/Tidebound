@@ -4,7 +4,7 @@
 
 **A 3D boating game on Lake Vela**
 
-[Play online](https://tidebound-alpine.haledrive1.chatgpt.site/) · [Download the offline game](https://github.com/ahmadkhan-csbs/Tidebound/raw/refs/heads/potfolio-webside/Tidebound.html) · [Controls](#controls) · [Run locally](#run-locally)
+[Play online](https://tidebound-one.vercel.app/) · [Download the offline game](https://github.com/ahmadkhan-csbs/Tidebound/raw/refs/heads/potfolio-webside/Tidebound.html) · [Controls](#controls) · [Run locally](#run-locally)
 
 ![A wooden speedboat trails a white wake past Cape Vela lighthouse, with pine-covered islands and snow-capped mountains across the lake.](docs/lake-vela.jpg)
 
@@ -18,7 +18,7 @@ For a first trip, set **Light** to **Sunset** and **Wave height** to **Gentle**.
 
 ## Play
 
-- **Online** — [Launch Tidebound](https://tidebound-alpine.haledrive1.chatgpt.site/). The hosted version may ask you to sign in with ChatGPT.
+- **Online** — [Launch Tidebound](https://tidebound-one.vercel.app/).
 - **Offline** — Download [Tidebound.html](https://github.com/ahmadkhan-csbs/Tidebound/raw/refs/heads/potfolio-webside/Tidebound.html) and open it in a modern desktop browser. The single file includes the game, scenery and fonts. You can play without an account, an internet connection or a local server.
 - **Touch** — Hold **GO** or **REV** and use the left and right arrows to steer. Drag across the lake to look around.
 
