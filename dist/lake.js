@@ -1307,7 +1307,10 @@ panel.oncancel=e=>{e.preventDefault();dialogMode()};$('reset').onclick=()=>{home
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialogMode()}};
 function code(e){return ({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'}[e.key]||e.key.toLowerCase())}
 window.addEventListener('keydown',e=>{
- let k=code(e);if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+ let k=code(e);
+ if(k===' '&&e.target?.closest?.('button,a'))return;
  if(paused){if(k==='p'&&!e.repeat)dialogMode();return}
  if(['w','a','s','d',' '].includes(k)){e.preventDefault();if(!e.repeat)holdKey(k,true);return}
  if(e.repeat)return;
