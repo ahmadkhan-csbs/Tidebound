@@ -1107,6 +1107,7 @@ function startGPU(){
 const boat={},keys=new Set(),panel=$('panel');
 let orbit=-.40,targetAngle=-.40,tilt=0,drag=null,paused=false,driven=false,noticeTimer,tipsTimer,last=0,sound=false,soundCtx,audioGain,motor,hiss;
 function home(){
+ keys.clear();drag=null;
  Object.assign(boat,{x:0,z:160,h:.258,speed:0,lateral:0,steer:0,omega:0,y:0,roll:0,pitch:0,vy:0,vr:0,vp:0});
  orbit=targetAngle=-.40;tilt=0;driven=false;cam=0;trail.length=drops.length=0;lastStamp=-2;
  $('tips').style.opacity=1;clearTimeout(tipsTimer);
@@ -1308,7 +1309,7 @@ function code(e){return ({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'
 window.addEventListener('keydown',e=>{
  let k=code(e);if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(paused){if(k==='p'&&!e.repeat)dialogMode();return}
- if(['w','a','s','d',' '].includes(k)){e.preventDefault();holdKey(k,true);return}
+ if(['w','a','s','d',' '].includes(k)){e.preventDefault();if(!e.repeat)holdKey(k,true);return}
  if(e.repeat)return;
  if(k==='h')$('hud').classList.toggle('hidden');
  if(k==='c')switchCam();if(k==='m')toggleSound();
