@@ -1,5 +1,5 @@
 'use strict';
-const boat={},keys=new Set(),panel=$('panel');
+const boat={},keys=new Map(),panel=$('panel');
 let orbit=-.40,targetAngle=-.40,tilt=0,drag=null,paused=false,driven=false,noticeTimer,tipsTimer,last=0,sound=false,soundCtx,audioGain,motor,hiss;
 function home(){
  keys.clear();drag=null;
@@ -8,12 +8,15 @@ function home(){
  $('tips').style.opacity=1;clearTimeout(tipsTimer);
 }
 function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
-function holdKey(k,down){
- if(down){keys.add(k);
+// Map each physical input to its action so releasing one source leaves the others held.
+function holdKey(k,source){
+ keys.set(source,k);
  if(!driven&&['w','a','s','d'].includes(k)){driven=true;targetAngle=0;tipsTimer=setTimeout(()=>$('tips').style.opacity=0,4900)}
- }else keys.delete(k)
 }
-const down=k=>keys.has(k)?1:0;
+function down(k){
+ for(const action of keys.values())if(action===k)return 1;
+ return 0;
+}
 function spring(b,name,v,target,k,dt){
  b[v]+=((target-b[name])*k-b[v]*sqrt(k)*1.55)*dt;b[name]+=b[v]*dt;
 }
@@ -200,6 +203,7 @@ $('hold').onclick=()=>dialogMode('menu');$('view').onclick=()=>switchCam();$('tu
 $('audio').onclick=toggleSound;$('resume').onclick=$('exit').onclick=()=>dialogMode();
 panel.oncancel=e=>{e.preventDefault();dialogMode()};$('reset').onclick=()=>{home();dialogMode();toast('Returned to Vela Point')};
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialogMode()}};
+const keySource=e=>e.code||e.key.toLowerCase();
 function code(e){return ({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'}[e.key]||e.key.toLowerCase())}
 window.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -207,7 +211,7 @@ window.addEventListener('keydown',e=>{
  let k=code(e);
  if(k===' '&&e.target?.closest?.('button,a'))return;
  if(paused){if(k==='p'&&!e.repeat)dialogMode();return}
- if(['w','a','s','d',' '].includes(k)){e.preventDefault();if(!e.repeat)holdKey(k,true);return}
+ if(['w','a','s','d',' '].includes(k)){e.preventDefault();if(!e.repeat)holdKey(k,keySource(e));return}
  if(e.repeat)return;
  if(k==='h')$('hud').classList.toggle('hidden');
  if(k==='c')switchCam();if(k==='m')toggleSound();
@@ -215,12 +219,12 @@ window.addEventListener('keydown',e=>{
  if(k==='p'||k==='escape'){e.preventDefault();dialogMode('menu')}
  if(k==='tab'&&document.activeElement===document.body&&!e.shiftKey){e.preventDefault();dialogMode('mapview')}
 });
-window.addEventListener('keyup',e=>holdKey(code(e),false));
+window.addEventListener('keyup',e=>keys.delete(keySource(e)));
 window.addEventListener('blur',()=>{keys.clear();dragEnd()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();dragEnd()}last=performance.now();loudness()});
 for(let b of document.querySelectorAll('[data-key]')){
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);holdKey(b.dataset.key,true)};
- b.onlostpointercapture=()=>holdKey(b.dataset.key,false)}
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);holdKey(b.dataset.key,e.pointerId)};
+ b.onlostpointercapture=e=>keys.delete(e.pointerId)}
 window.onresize=()=>{size();if(sky)render()};
 
 const goldHud='#ffa04c',whiteHud='#f4ffff';
