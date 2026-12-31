@@ -76,9 +76,10 @@ The build scripts use only Node.js built-in modules. Run them from the repositor
 ```sh
 node tools/standalone.cjs
 node --check dist/lake.js
+node tests/controls.cjs
 ```
 
-The first command combines the source files into `dist/lake.js` and embeds the assets in `Tidebound.html`. The second checks the bundle's JavaScript syntax. For a faster development loop, run `node tools/pack.cjs` to rebuild only the browser bundle, then refresh the page.
+The first command combines the source files into `dist/lake.js` and embeds the assets in `Tidebound.html`. The second checks the bundle's JavaScript syntax. The last exercises keyboard and touch input without a renderer. For a faster development loop, run `node tools/pack.cjs` to rebuild only the browser bundle, then refresh the page.
 
 ### Project guide
 
