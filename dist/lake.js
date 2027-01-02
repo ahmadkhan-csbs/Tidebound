@@ -1297,7 +1297,8 @@ function dialogMode(mode){
  $('reset').hidden=mode==='mapview';
  if(mode==='mapview')mapDraw(true);
  if(mode==='options'){pick('quality',quality);pick('light',light);pick('cameras',cam)}
- if(!panel.open)panel.showModal()
+ if(!panel.open)panel.showModal();
+ else if(mode==='options')$('waves').focus()
 }
 function pick(id,active){Array.from($(id).children).forEach((el,i)=>{el.classList.toggle('picked',i===active);el.setAttribute('aria-pressed',i===active)})}
 function choices(id,fn){Array.from($(id).children).forEach((el,i)=>el.onclick=()=>{pick(id,i);fn(i)})}
@@ -1318,11 +1319,14 @@ window.addEventListener('keydown',e=>{
  if(paused){if(k==='p'&&!e.repeat)dialogMode();return}
  if(['w','a','s','d',' '].includes(k)){e.preventDefault();if(!e.repeat)holdKey(k,keySource(e));return}
  if(e.repeat)return;
- if(k==='h')$('hud').classList.toggle('hidden');
+ if(k==='h'){
+  const hud=$('hud');
+  hud.inert=hud.classList.toggle('hidden');
+ }
  if(k==='c')switchCam();if(k==='m')toggleSound();
  if(k==='r'){home();toast('Returned to Vela Point')}
  if(k==='p'||k==='escape'){e.preventDefault();dialogMode('menu')}
- if(k==='tab'&&document.activeElement===document.body&&!e.shiftKey){e.preventDefault();dialogMode('mapview')}
+ if(k==='l'){e.preventDefault();dialogMode('mapview')}
 });
 window.addEventListener('keyup',e=>keys.delete(keySource(e)));
 window.addEventListener('blur',()=>{keys.clear();dragEnd()});
