@@ -27,14 +27,14 @@
 <button id="tune" title="Settings" aria-label="Settings"><svg><use href="#settings"/></svg></button>
 <button id="hold" title="Pause (P)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
 </nav>
-<button id="chart" aria-label="Lake map" title="Lake map (Tab)"><canvas id="map" width="400" height="400"></canvas></button>
+<button id="chart" aria-label="Lake map" title="Lake map (L)" aria-keyshortcuts="L"><canvas id="map" width="400" height="400"></canvas></button>
 <div id="speed"><canvas width="430" height="380" id="gauge"></canvas><div id="reading">0</div><label>KNOTS</label><div id="gear">N</div></div>
 <div id="tips"><span><kbd>W</kbd><kbd>S</kbd> Throttle</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>C</kbd> Camera</span><span><svg><use href="#mouse"/></svg> Look</span></div>
 <div id="touch"><div><button data-key="a" aria-label="Left">◀</button><button data-key="d" aria-label="Right">▶</button></div><div><button data-key="s" aria-label="Reverse">REV</button><button class="ahead" data-key="w" aria-label="Throttle">GO</button></div></div>
 <div id="toast" role="status"></div>
 </div>
 <div id="boot"><svg><use href="#wave"/></svg><strong>TIDEBOUND</strong><span id="bootmsg">Loading Lake Vela…</span></div>
-<dialog id="panel"><div class="section"><small> TIDEBOUND &nbsp; / &nbsp; LAKE VELA </small><button id="exit" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+<dialog id="panel" aria-labelledby="paneltitle"><div class="section"><small> TIDEBOUND &nbsp; / &nbsp; LAKE VELA </small><button id="exit" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
 <h2 id="paneltitle">Paused</h2>
 <section id="options">
 <div class="row">Wave height <output id="waveText"></output></div>
@@ -46,7 +46,7 @@
 <div class="row">Camera</div>
 <div class="choices" id="cameras"><button>Chase</button><button>Helm</button><button>Wide</button></div>
 </section>
-<section id="menu"><div class="line"><span>Throttle / reverse</span><span>W / S &nbsp; or &nbsp; ↑ / ↓</span></div><div class="line"><span>Steer</span><span>A / D &nbsp; or &nbsp; ← / →</span></div><div class="line"><span>Brake</span><span>Space</span></div><div class="line"><span>Look around</span><span>Drag</span></div><div class="line"><span>Camera / sound</span><span>C / M</span></div><div class="line"><span>Hide instruments</span><span>H</span></div><div class="line"><span>Return to start</span><span>R</span></div>
+<section id="menu"><div class="line"><span>Throttle / reverse</span><span>W / S &nbsp; or &nbsp; ↑ / ↓</span></div><div class="line"><span>Steer</span><span>A / D &nbsp; or &nbsp; ← / →</span></div><div class="line"><span>Brake</span><span>Space</span></div><div class="line"><span>Look around</span><span>Drag</span></div><div class="line"><span>Camera / sound</span><span>C / M</span></div><div class="line"><span>Lake map</span><span>L</span></div><div class="line"><span>Hide instruments</span><span>H</span></div><div class="line"><span>Return to start</span><span>R</span></div>
 <button class="wide" id="opts">Settings</button></section>
 <section id="mapview"><canvas id="large" width="800" height="800"></canvas><div class="legend">▲ &nbsp; Your boat &nbsp; &nbsp; &nbsp; ◆ &nbsp; Lighthouse</div></section>
 <button class="wide" id="reset">Return to start</button><button class="wide primary" id="resume">Resume</button></dialog>

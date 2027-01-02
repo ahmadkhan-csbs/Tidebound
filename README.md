@@ -31,7 +31,8 @@ For a first trip, set **Light** to **Sunset** and **Wave height** to **Gentle**.
 | Brake | `Space` |
 | Look around | Click and drag |
 | Cycle Chase, Helm and Wide cameras | `C` |
-| Open the lake map | Click the minimap |
+| Open the lake map | `L` or click the minimap |
+| Move between controls | `Tab` / `Shift+Tab` |
 | Toggle engine and water sounds | `M` |
 | Show or hide instruments | `H` |
 | Pause / resume | `P` |
